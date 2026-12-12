@@ -1,0 +1,26 @@
+[tools]
+python = "3.14"
+uv = "0.13"
+
+[env]
+# Evita que uv descargue su propio Python
+UV_PYTHON_PREFERENCE = "only-system"
+
+[tasks.install]
+description = "Instala las dependencias"
+run = "uv sync --locked"
+
+[tasks.serve]
+description = "Sirve la documentación en local"
+depends = ["install"]
+run = "uv run zensical serve"
+
+[tasks.build]
+description = "Genera el sitio en site/"
+depends = ["install"]
+run = "uv run zensical build --clean --strict"
+
+[tasks.deploy]
+description = "Publica el sitio en GitHub Pages"
+depends = ["build"]
+run = "uv run ghp-import --no-jekyll --push --force site"
